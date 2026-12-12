@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o "island (1).zip" -d src
+      - run: unzip -o "$(ls island-v*.zip | sort -V | tail -1)" -d src
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
